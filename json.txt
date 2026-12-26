@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "author": "Dilan",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard", "id": "bb1", "top": -223.8, "left": 146.8, "attrs": {} },
+    { "type": "wokwi-arduino-mega", "id": "mega", "top": 192.6, "left": 639.6, "attrs": {} },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": 125.1,
+      "left": 13.8,
+      "attrs": { "temperature": "16.9" }
+    },
+    { "type": "wokwi-photoresistor-sensor", "id": "ldr1", "top": 22.4, "left": -76, "attrs": {} },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic1",
+      "top": -334.5,
+      "left": -119.3,
+      "attrs": { "distance": "230" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": -13,
+      "left": 1190.4,
+      "attrs": { "color": "green", "xray": "1" }
+    },
+    { "type": "wokwi-microsd-card", "id": "sd1", "top": -335.77, "left": 115.27, "attrs": {} },
+    {
+      "type": "wokwi-lcd2004",
+      "id": "lcd1",
+      "top": -224,
+      "left": 879.2,
+      "attrs": { "pins": "i2c" }
+    },
+    { "type": "wokwi-mpu6050", "id": "imu1", "top": -53.78, "left": 1327.12, "attrs": {} }
+  ],
+  "connections": [
+    [ "mega:5V", "bb1:bp.30", "red", [ "v45.3", "h-218.5", "v-259.2" ] ],
+    [ "ldr1:VCC", "bb1:bp.1", "red", [ "h0" ] ],
+    [ "dht1:VCC", "bb1:bp.2", "red", [ "v19.2", "h134.4" ] ],
+    [ "dht1:GND", "bb1:bn.5", "black", [ "v28.8", "h163.2" ] ],
+    [ "lcd1:GND", "bb1:bn.50", "black", [ "h-48", "v172.8" ] ],
+    [ "lcd1:VCC", "bb1:bp.50", "red", [ "h-67.2", "v144.1" ] ],
+    [ "ultrasonic1:GND", "bb1:bn.6", "black", [ "v0" ] ],
+    [ "ultrasonic1:VCC", "bb1:bp.6", "red", [ "v0" ] ],
+    [ "mega:6", "bb1:62b.i", "green", [ "v-278.4", "h-71.6" ] ],
+    [ "bb1:62b.j", "dht1:SDA", "green", [ "v230.4", "h-672", "v115.2", "h-38.4" ] ],
+    [ "ultrasonic1:TRIG", "bb1:10t.a", "green", [ "v0" ] ],
+    [ "ultrasonic1:ECHO", "bb1:11t.b", "green", [ "v48", "h162.4", "v28.8" ] ],
+    [ "ldr1:AO", "bb1:20b.j", "green", [ "h0" ] ],
+    [ "mega:A0", "bb1:20b.i", "green", [ "v16.5", "h-435.3" ] ],
+    [ "btn1:1.l", "bb1:bn.44", "black", [ "h0" ] ],
+    [ "ldr1:GND", "bb1:bn.1", "black", [ "h0" ] ],
+    [ "mega:GND.1", "bb1:bn.30", "black", [ "v-211.2", "h-240.2" ] ],
+    [ "mega:5", "bb1:11t.e", "green", [ "v-182.4", "h-580.3" ] ],
+    [ "mega:4", "bb1:10t.e", "green", [ "v-172.8", "h-599.4" ] ],
+    [ "sd1:VCC", "bb1:bp.12", "red", [ "h0" ] ],
+    [ "sd1:GND", "bb1:bn.12", "black", [ "h124.8", "v278.51" ] ],
+    [ "sd1:CS", "mega:53", "green", [ "h624", "v403.26", "h230.4", "v201.6" ] ],
+    [ "sd1:DI", "mega:51", "green", [ "h892.8", "v537.51" ] ],
+    [ "sd1:DO", "mega:50", "green", [ "h950.4", "v633.71" ] ],
+    [ "sd1:SCK", "mega:52", "green", [ "h681.6", "v28.79", "h297.6", "v393.6" ] ],
+    [ "imu1:GND", "bb1:bn.47", "black", [ "v19.2", "h-556.72" ] ],
+    [ "mega:20", "bb1:48t.e", "green", [ "v-144", "h-343.6", "v-9.6" ] ],
+    [ "mega:21", "bb1:50t.e", "green", [ "v-153.6", "h-333.9" ] ],
+    [ "lcd1:SCL", "bb1:50t.c", "green", [ "h0" ] ],
+    [ "lcd1:SDA", "bb1:48t.c", "green", [ "h0" ] ],
+    [ "imu1:SCL", "bb1:50t.d", "green", [ "v0", "h-556.72", "v-105.6" ] ],
+    [ "imu1:SDA", "bb1:48t.d", "green", [ "v9.6", "h-739.12", "v-86.4", "h-19.2" ] ],
+    [ "imu1:VCC", "bb1:bp.47", "red", [ "v28.8", "h-393.52" ] ],
+    [ "btn1:2.l", "mega:2", "green", [ "h0" ] ]
+  ],
+  "dependencies": {}
+}
